@@ -1,24 +1,28 @@
 class Uniclipboard < Formula
-  desc "Privacy-first cross-device clipboard sync CLI"
-  homepage "https://github.com/UniClipboard/UniClipboard"
-  version "1.6.2"
+  desc "Cross-device clipboard CLI"
+  homepage "https://uniclipboard.app/"
+  version "2.0.0-build.19"
+  if Hardware::CPU.arm?
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/cli%2Fv2.0.0-build.19/uniclipboard-cli-darwin-arm64-2.0.0-build.19.tgz"
+    sha256 "2c653509ea47fbdeb6f7bc5db2ecdd4f922dca5938f4b2b005915473d8fd040f"
+  else
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/cli%2Fv2.0.0-build.19/uniclipboard-cli-darwin-x64-2.0.0-build.19.tgz"
+    sha256 "3c108d2db3471b38516dbe9a15a02aadefac8435e6100450dba5a0e76836f772"
+  end
   license "AGPL-3.0-only"
 
-  on_arm do
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/v#{version}/uniclipboard-cli-#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "3a849baa932a8b4864082a26e2ec591812c1279cd73e0111f91540aeeb52c50b"
-  end
-
-  on_intel do
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/v#{version}/uniclipboard-cli-#{version}-x86_64-apple-darwin.tar.gz"
-    sha256 "1726246f9910016102c1c8e92e7c579fb927ba8a748e06676053d4f02c1e97d3"
-  end
+  depends_on :macos
 
   def install
-    bin.install "uniclip"
+    libexec.install "bin"
+    bin.install_symlink libexec/"bin/unic"
+    bin.install_symlink libexec/"bin/unicd"
+    bin.install_symlink libexec/"bin/unic" => "uniclip"
   end
 
   test do
+    system bin/"unic", "--version"
+    system bin/"unicd", "--version"
     system bin/"uniclip", "--version"
   end
 end
