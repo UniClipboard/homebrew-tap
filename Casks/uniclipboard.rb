@@ -1,15 +1,15 @@
 cask "uniclipboard" do
-  version "2.1.0,9"
+  version "2.2.0,8"
 
   on_arm do
-    sha256 "c89fdb9eca73a470c6b5b1fc1973f114a4e51f2090f33d2342551dc3b25ef11f"
+    sha256 "ddf3db2bc54492fb812a31c78f27a0ec46809b33a68cbc2532de30e3ae9bee0c"
 
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.1.0-build.9/uniclipboard-2.1.0-build.9-darwin-arm64.dmg", verified: "github.com/UniClipboard/UniClipboard/"
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.2.0-build.8/uniclipboard-2.2.0-build.8-darwin-arm64.dmg"
   end
   on_intel do
-    sha256 "6e978cbb1a188a819d258817ef7afc45e38d772509fd2bc09e552d0507cc16f6"
+    sha256 "daeedc9d9ca61ea12bb797b1ead8b200d284b3fef3a8ec11159595e9266c3b4f"
 
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.1.0-build.9/uniclipboard-2.1.0-build.9-darwin-amd64.dmg", verified: "github.com/UniClipboard/UniClipboard/"
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.2.0-build.8/uniclipboard-2.2.0-build.8-darwin-amd64.dmg"
   end
 
   name "Unic"
@@ -19,13 +19,17 @@ cask "uniclipboard" do
   livecheck do
     url "https://github.com/UniClipboard/UniClipboard"
     regex(%r{^desktop/v(\d+(?:\.\d+)+)-build\.(\d+)$}i)
-    strategy :github_latest do |json, regex|
-      match = json["tag_name"]&.match(regex)
-      "#{match[1]},#{match[2]}" if match
+    strategy :github_releases do |json, regex|
+      json.filter_map do |release|
+        next if release["draft"] != false || release["prerelease"] != false
+
+        match = release["tag_name"]&.match(regex)
+        "#{match[1]},#{match[2]}" if match
+      end
     end
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "UniClipboard.app"
 
