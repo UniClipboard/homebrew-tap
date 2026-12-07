@@ -1,15 +1,15 @@
 cask "uniclipboard" do
-  version "2.2.0,8"
+  version "2.3.0,10"
 
   on_arm do
-    sha256 "ddf3db2bc54492fb812a31c78f27a0ec46809b33a68cbc2532de30e3ae9bee0c"
+    sha256 "b8092528e5066746174e8d6a267c29b02ab7c02726cf576a0e6b0fab81b3c21c"
 
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.2.0-build.8/uniclipboard-2.2.0-build.8-darwin-arm64.dmg"
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.3.0-build.10/uniclipboard-2.3.0-build.10-darwin-arm64.dmg"
   end
   on_intel do
-    sha256 "daeedc9d9ca61ea12bb797b1ead8b200d284b3fef3a8ec11159595e9266c3b4f"
+    sha256 "5c7d0721d1e8b06daa1e6792c5e33ac9db87901c2013a8c82f6d5e31f29c171e"
 
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.2.0-build.8/uniclipboard-2.2.0-build.8-darwin-amd64.dmg"
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/desktop%2Fv2.3.0-build.10/uniclipboard-2.3.0-build.10-darwin-amd64.dmg"
   end
 
   name "Unic"
