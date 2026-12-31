@@ -1,13 +1,13 @@
 class Uniclipboard < Formula
   desc "Cross-device clipboard CLI"
   homepage "https://uniclipboard.app/"
-  version "2.9.0-build.8"
+  version "2.10.0-build.1"
   if Hardware::CPU.arm?
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/cli%2Fv2.9.0-build.8/uniclipboard-cli-darwin-arm64-2.9.0-build.8.tgz"
-    sha256 "184d9d30cf642927ece3c3d6b1e1e6c62ed231975c9bcb36ffbef51fe4931b92"
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/cli%2Fv2.10.0-build.1/uniclipboard-cli-darwin-arm64-2.10.0-build.1.tgz"
+    sha256 "0c1c19a2092e5bc4a40384314683f041d0fbab53e91beebd6fd745500db0fe13"
   else
-    url "https://github.com/UniClipboard/UniClipboard/releases/download/cli%2Fv2.9.0-build.8/uniclipboard-cli-darwin-x64-2.9.0-build.8.tgz"
-    sha256 "cb8cd62349210156a203c0dfdeb0c13868135cab5219600cccec6f4794687b2b"
+    url "https://github.com/UniClipboard/UniClipboard/releases/download/cli%2Fv2.10.0-build.1/uniclipboard-cli-darwin-x64-2.10.0-build.1.tgz"
+    sha256 "b78f2d3024821402cc408d5e5b262fb6bd1b209068a27d55ef174991c569dbfe"
   end
   license "GPL-3.0-only"
 
